@@ -5,20 +5,30 @@ import { Catch2Test } from "../types/test.js";
 interface TestListProps {
   tests: Catch2Test[];
   focused?: boolean;
+  selectedTest: Catch2Test | null;
+  onSelectedChange: (test: Catch2Test | null) => void;
 }
 
-export function TestList({ tests, focused = false }: TestListProps) {
+export function TestList({ tests, focused = false, selectedTest, onSelectedChange }: TestListProps) {
   const [selectedIndex, setSelectedIndex] = React.useState(0);
   
   useKeyboard((key) => {
     if (!focused) return;
-    
+
     if (key.name === "up" || key.name === "k") {
       setSelectedIndex(prev => Math.max(0, prev - 1));
     } else if (key.name === "down" || key.name === "j") {
       setSelectedIndex(prev => Math.min(tests.length - 1, prev + 1));
     }
   }, [focused, tests.length]);
+
+  React.useEffect(() => {
+    if (tests.length > 0 && selectedIndex < tests.length) {
+      onSelectedChange(tests[selectedIndex]);
+    } else {
+      onSelectedChange(null);
+    }
+  }, [selectedIndex, tests, onSelectedChange]);
   
   if (tests.length === 0) {
     return (

@@ -8,6 +8,7 @@ An opentui/react-based CLI program for browsing and filtering Catch2 C++ unit te
 - **Interactive Search**: Filter tests by name with real-time search
 - **Tag Filtering**: Filter tests by Catch2 tags
 - **Keyboard Navigation**: Navigate through tests with arrow keys or j/k
+- **Test Execution**: Run tests directly from the TUI with Enter or Ctrl+R
 - **Source Location**: View source file and line number for each test
 
 ## Installation
@@ -41,6 +42,8 @@ bun run dev --version       # Show version
 
 - **Arrow keys / j/k**: Navigate through tests
 - **Type**: Search by test name (case-insensitive, partial matching)
+- **Enter**: Run the selected test
+- **Ctrl+R**: Run all filtered tests
 - **Click on tags**: Toggle tag filtering
 - **Click on [Clear all]**: Reset all filters
 
@@ -62,8 +65,14 @@ Tags: [integration] [unit] [performance] [Clear all]
 > TestNameTwo
     Tags: [performance]
     📄 test/performance.cc:42
-    📦 //test:performance_test
-```
+   📦 //test:performance_test
+
+**Test Executions**
+  TestNameOne
+    [Passed] - Runtime: 250ms
+  TestNameTwo
+    [Running...] - Runtime: 120ms
+  ```
 
 ## Requirements
 
@@ -77,6 +86,7 @@ Tags: [integration] [unit] [performance] [Clear all]
 2. **Filtering**: Identifies Catch2 tests by checking for `.cc`/`.cpp` source files
 3. **Parsing**: Extracts test names, tags, and source locations from Catch2 `TEST_CASE` macros
 4. **Display**: Renders an interactive TUI using opentui/react
+5. **Execution**: Runs tests via Bazel with Catch2 filters and displays results in real-time
 
 ## Troubleshooting
 

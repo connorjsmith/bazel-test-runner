@@ -1,8 +1,10 @@
 import React, { useMemo } from "react";
 import { useKeyboard } from "@opentui/react";
-import { Catch2Test, TestFilter } from "../types/test.js";
+import { Catch2Test, TestFilter, TestExecution } from "../types/test.js";
 import { filterTests, getAllUniqueTags } from "../bazel/filter.js";
+import { runBazelTest, runAllBazelTests } from "../bazel/execution.js";
 import { TestList } from "./TestList.js";
+import { ExecutionPanel } from "./ExecutionPanel.js";
 
 interface AppProps {
   tests: Catch2Test[];
@@ -11,6 +13,8 @@ interface AppProps {
 export function App({ tests }: AppProps) {
   const [filter, setFilter] = React.useState<TestFilter>({ nameQuery: "", tags: [] });
   const [focusedSection, setFocusedSection] = React.useState<"search" | "list">("search");
+  const [selectedTest, setSelectedTest] = React.useState<Catch2Test | null>(null);
+  const [executions, setExecutions] = React.useState<TestExecution[]>([]);
   
   const allTags = useMemo(() => getAllUniqueTags(tests), [tests]);
   const filteredTests = useMemo(() => filterTests(tests, filter), [tests, filter]);
@@ -28,6 +32,30 @@ export function App({ tests }: AppProps) {
     setFilter({ nameQuery: "", tags: [] });
   };
 
+  const handleExecutionUpdate = (updatedExecution: TestExecution) => {
+    setExecutions((prev) => {
+      const existingIndex = prev.findIndex(
+        (e) => e.test.name === updatedExecution.test.name
+      );
+      if (existingIndex >= 0) {
+        const newExecutions = [...prev];
+        newExecutions[existingIndex] = updatedExecution;
+        return newExecutions;
+      }
+      return [...prev, updatedExecution];
+    });
+  };
+
+  const runSelectedTest = () => {
+    if (selectedTest) {
+      runBazelTest(selectedTest, handleExecutionUpdate);
+    }
+  };
+
+  const runAllFilteredTests = () => {
+    runAllBazelTests(filteredTests, handleExecutionUpdate);
+  };
+
   useKeyboard((key) => {
     if (key.name === "escape") {
       process.exit(0);
@@ -37,6 +65,18 @@ export function App({ tests }: AppProps) {
   useKeyboard((key) => {
     if (key.name === "tab") {
       setFocusedSection((prev) => (prev === "search" ? "list" : "search"));
+    }
+  });
+
+  useKeyboard((key) => {
+    if (key.name === "return" && focusedSection === "list") {
+      runSelectedTest();
+    }
+  });
+
+  useKeyboard((key) => {
+    if (key.ctrl && key.name === "r") {
+      runAllFilteredTests();
     }
   });
   
@@ -81,13 +121,17 @@ export function App({ tests }: AppProps) {
         </box>
       )}
       
-      <TestList 
-        tests={filteredTests} 
+      <TestList
+        tests={filteredTests}
         focused={focusedSection === "list"}
+        selectedTest={selectedTest}
+        onSelectedChange={setSelectedTest}
       />
+
+      <ExecutionPanel executions={executions} />
       
       <box style={{ marginTop: 1 }}>
-        <text><span fg="gray">Tab: Switch focus | Arrow keys/j/k: Navigate | ESC: Quit</span></text>
+        <text><span fg="gray">Tab: Switch focus | Arrow keys/j/k: Navigate | Enter: Run test | Ctrl+R: Run all | ESC: Quit</span></text>
       </box>
     </box>
   );
