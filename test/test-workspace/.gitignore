@@ -1,0 +1,21 @@
+# Bazel symlinks
+bazel-*
+
+# Bazel cache
+.cache/
+
+# Bazel output
+output_base/
+
+# Generated WORKSPACE (if any)
+WORKSPACE
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
