@@ -26,10 +26,10 @@ function parseArgs(): CliOptions {
 
 function showHelp() {
   console.log(`
-icatch - Catch2 Test Browser
+ bazel-test-runner - Catch2 Test Browser
 
 USAGE:
-  icatch [OPTIONS]
+  bazel-test-runner [OPTIONS]
 
 OPTIONS:
   -h, --help    Show this help message
@@ -40,14 +40,14 @@ DESCRIPTION:
   in Bazel projects.
 
 EXAMPLES:
-  icatch              # Start the interactive TUI
-  icatch --help       # Show help
-  icatch --version    # Show version
+  bazel-test-runner              # Start the interactive TUI
+  bazel-test-runner --help       # Show help
+  bazel-test-runner --version    # Show version
 `);
 }
 
 function showVersion() {
-  console.log("icatch 0.1.0");
+  console.log("bazel-test-runner 0.1.0");
 }
 
 async function main() {

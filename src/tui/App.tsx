@@ -83,7 +83,7 @@ export function App({ tests }: AppProps) {
   return (
     <box flexDirection="column" style={{ padding: 1 }}>
       <box style={{ marginBottom: 1 }}>
-        <text><strong>icatch - Catch2 Test Browser</strong></text>
+        <text><strong>bazel-test-runner - Catch2 Test Browser</strong></text>
       </box>
       
       <box style={{ marginBottom: 1 }}>

@@ -1,4 +1,4 @@
-# icatch
+# bazel-test-runner
 
 An opentui/react-based CLI program for browsing and filtering Catch2 C++ unit tests in Bazel projects.
 
@@ -50,7 +50,7 @@ bun run dev --version       # Show version
 ### Example Output
 
 ```
-icatch - Catch2 Test Browser
+bazel-test-runner - Catch2 Test Browser
 
 Searching: 5 of 12 tests
 

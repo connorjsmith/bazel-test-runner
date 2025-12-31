@@ -1,5 +1,5 @@
 {
-  "name": "icatch",
+  "name": "bazel-test-runner",
   "version": "0.1.0",
   "type": "module",
   "scripts": {

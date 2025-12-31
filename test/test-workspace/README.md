@@ -1,6 +1,6 @@
-# Test Workspace for icatch
+# Test Workspace for bazel-test-runner
 
-This is a sample Bazel workspace with Catch2 v3 tests for testing the icatch tool's test discovery and filtering capabilities.
+This is a sample Bazel workspace with Catch2 v3 tests for testing the bazel-test-runner tool's test discovery and filtering capabilities.
 
 ## Requirements
 
@@ -38,7 +38,7 @@ bazel test //src:basic_test --test_output=all
 
 ## Discovering Test Targets
 
-List all test targets (what icatch discovers):
+List all test targets (what bazel-test-runner discovers):
 ```bash
 bazel query 'kind(.*_test, //...)'
 ```
@@ -72,15 +72,15 @@ This workspace contains 3 test files demonstrating different Catch2 features:
 - Database connection simulation `[integration][database]`
 - Slow operation simulation `[integration][slow]`
 
-## Using with icatch
+## Using with bazel-test-runner
 
-From the parent directory (icatch root), run:
+From the parent directory (bazel-test-runner root), run:
 ```bash
 cd test/test-workspace
 bazel build //...
 ```
 
-Then use icatch to discover and filter tests:
+Then use bazel-test-runner to discover and filter tests:
 ```bash
 bun run src/index.tsx
 ```

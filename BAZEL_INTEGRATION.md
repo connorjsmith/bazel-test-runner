@@ -1,12 +1,12 @@
 # Bazel Integration Requirements
 
-This document describes the Bazel integration requirements and expectations for icatch.
+This document describes the Bazel integration requirements and expectations for bazel-test-runner.
 
 ## Prerequisites
 
 ### Bazel Installation
 
-icatch requires Bazel to be installed and available in your system `PATH`. Verify installation:
+bazel-test-runner requires Bazel to be installed and available in your system `PATH`. Verify installation:
 
 ```bash
 bazel version
@@ -14,7 +14,7 @@ bazel version
 
 ### Workspace Requirements
 
-icatch must be run from within a valid Bazel workspace directory. A workspace directory contains:
+bazel-test-runner must be run from within a valid Bazel workspace directory. A workspace directory contains:
 - A `WORKSPACE` file (or `MODULE.bazel` for Bzlmod)
 - Build files (`BUILD` or `BUILD.bazel`) defining targets
 
@@ -22,7 +22,7 @@ icatch must be run from within a valid Bazel workspace directory. A workspace di
 
 ### Target Naming Convention
 
-icatch discovers test targets using the Bazel query pattern:
+bazel-test-runner discovers test targets using the Bazel query pattern:
 ```
 kind(.*_test, //...)
 ```
@@ -75,7 +75,7 @@ cc_test(
 
 ### Step 1: Query Test Targets
 
-icatch runs:
+bazel-test-runner runs:
 ```bash
 bazel query 'kind(.*_test, //...)'
 ```
@@ -84,11 +84,11 @@ This returns a list of all test targets in the workspace.
 
 ### Step 2: Filter Catch2 Tests
 
-For each test target, icatch checks the `srcs` attribute to find C++ source files (`.cc`, `.cpp`).
+For each test target, bazel-test-runner checks the `srcs` attribute to find C++ source files (`.cc`, `.cpp`).
 
 ### Step 3: Parse Test Metadata
 
-For each C++ source file, icatch:
+For each C++ source file, bazel-test-runner:
 1. Reads the file content
 2. Searches for `TEST_CASE` macros
 3. Extracts:
@@ -101,7 +101,7 @@ For each C++ source file, icatch:
 
 ### File Location
 
-icatch discovers source files from the Bazel target's `srcs` attribute. Ensure:
+bazel-test-runner discovers source files from the Bazel target's `srcs` attribute. Ensure:
 - Source files are listed in `srcs`
 - Files have `.cc` or `.cpp` extensions
 - Files are readable by the current user
@@ -205,4 +205,4 @@ TEST_CASE("library with tags", "[unit]") {
 }
 ```
 
-Running icatch from `my_project/` will discover both tests with their tags and metadata.
+Running bazel-test-runner from `my_project/` will discover both tests with their tags and metadata.

@@ -3,7 +3,7 @@
   "configVersion": 1,
   "workspaces": {
     "": {
-      "name": "icatch",
+      "name": "bazel-test-runner",
       "dependencies": {
         "@opencode-ai/plugin": "1.0.204",
         "@opentui/core": "^0.1.67",
