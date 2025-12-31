@@ -4,7 +4,8 @@
   "type": "module",
   "scripts": {
     "dev": "bun run src/index.tsx",
-    "build": "bun build src/index.tsx --outdir ./dist --target bun"
+    "build": "bun build src/index.tsx --outdir ./dist --target bun",
+    "build:binary": "bun build src/index.tsx --compile --outfile bazel-test-runner"
   },
   "dependencies": {
     "@opencode-ai/plugin": "1.0.204",
