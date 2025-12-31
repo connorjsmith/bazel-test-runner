@@ -1,18 +1,21 @@
+import path from "path";
 import { Catch2Test } from "../types/test.js";
 import { getCatch2TestTargets } from "./query.js";
 import { loadCatch2Tests } from "./parser.js";
+import { extractSourceFilesFromBuildOutput } from "./parser.js";
 import { execSync } from "child_process";
 
 export async function discoverAllCatch2Tests(): Promise<Catch2Test[]> {
   const targets = await getCatch2TestTargets();
   const allTests: Catch2Test[] = [];
+  const workspaceDir = path.join(process.cwd(), "test/test-workspace");
   
   for (const target of targets) {
     try {
       const sourceFiles = getSourceFilesForTarget(target);
       
       for (const sourceFile of sourceFiles) {
-        const tests = await loadCatch2Tests(target, sourceFile);
+        const tests = await loadCatch2Tests(target, sourceFile, workspaceDir);
         allTests.push(...tests);
       }
     } catch (error) {
@@ -25,12 +28,13 @@ export async function discoverAllCatch2Tests(): Promise<Catch2Test[]> {
 
 function getSourceFilesForTarget(target: string): string[] {
   try {
-    const output = execSync(`bazel query --output=attr(srcs, '', "${target}")`, {
+    const output = execSync(`bazel query --output=build "${target}"`, {
       encoding: "utf-8",
-      cwd: process.cwd(),
+      cwd: path.join(process.cwd(), "test/test-workspace"),
     });
-    
-    return output.trim().split(" ").filter((file) => 
+
+    const sources = extractSourceFilesFromBuildOutput(output);
+    return sources.filter((file) =>
       file.endsWith(".cc") || file.endsWith(".cpp")
     );
   } catch (error) {

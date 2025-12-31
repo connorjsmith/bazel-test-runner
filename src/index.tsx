@@ -1,3 +1,4 @@
+import { execSync } from "child_process";
 import { createCliRenderer } from "@opentui/core";
 import { createRoot } from "@opentui/react";
 import { App } from "./tui/App";
@@ -75,7 +76,7 @@ async function main() {
     console.log(`Found ${tests.length} tests. Starting TUI...\n`);
 
     const renderer = await createCliRenderer({
-      exitOnCtrlC: false
+      exitOnCtrlC: false,
     });
     createRoot(renderer).render(<App tests={tests} />);
   } catch (error) {
